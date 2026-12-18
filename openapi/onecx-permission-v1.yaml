@@ -9,6 +9,8 @@ servers:
 tags:
   - name: permission
     description: Retrieve Permissions
+  - name: application
+    description: Search applications
 paths:
   /v1/permissions/user/{productName}/{appId}:
     post:
@@ -50,6 +52,33 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ProblemDetailResponse'
+  /v1/applications/search:
+    post:
+      security:
+        - oauth2: [ ocx-pm:read ]
+      tags:
+        - application
+      description: Search for applications by search criteria
+      operationId: searchApplications
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplicationSearchCriteria'
+      responses:
+        200:
+          description: Applications retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationPageResult'
+        400:
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetailResponse'
 components:
   securitySchemes:
     oauth2:
@@ -83,6 +112,57 @@ components:
             items:
               type: string
             uniqueItems: true
+    ApplicationSearchCriteria:
+      type: object
+      properties:
+        productName:
+          type: string
+        appId:
+          type: string
+        name:
+          type: string
+        pageNumber:
+          format: int32
+          description: The number of page.
+          default: 0
+          type: integer
+        pageSize:
+          format: int32
+          description: The size of page
+          default: 100
+          maximum: 1000
+          type: integer
+    ApplicationPageResult:
+      type: object
+      properties:
+        totalElements:
+          format: int64
+          description: The total elements in the resource.
+          type: integer
+        number:
+          format: int32
+          type: integer
+        size:
+          format: int32
+          type: integer
+        totalPages:
+          format: int64
+          type: integer
+        stream:
+          type: array
+          items:
+            $ref: '#/components/schemas/Application'
+    Application:
+      type: object
+      properties:
+        productName:
+          type: string
+        appId:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
     ProblemDetailResponse:
       type: object
       properties:
