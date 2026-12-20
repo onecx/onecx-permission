@@ -4,7 +4,7 @@ dependencies:
   version: 0.4.0
 - name: onecx-permission-svc
   repository: oci://ghcr.io/onecx/charts
-  version: 1.14.0-rc.14
+  version: 1.14.0-rc.15
 - name: onecx-permission-bff
   repository: oci://ghcr.io/onecx/charts
   version: 1.14.0-rc.14
@@ -14,5 +14,5 @@ dependencies:
 - name: onecx-permission-operator
   repository: oci://ghcr.io/onecx/charts
   version: 1.12.0-rc.15
-digest: sha256:dcc389d955ab57dcc5d2aa4de05704a7ac8a55141adb488320528e71f4c25979
-generated: "2026-12-19T13:03:35.097437096Z"
+digest: sha256:b570d23ecdb7a76a8d06a837b4ab53065a43951c28316fd369f07432cc5b7af0
+generated: "2026-12-20T14:50:00.001571221Z"
